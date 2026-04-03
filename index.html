@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <Title>Maamo FA2 "Appointment booking system making"</Title>
+</head>
+<body>
+
+    <h1>APPOINTMENT BOOKING FORM</h1>
+    
+    <!--Form-->
+    <form onsubmit="return printSummary()">
+
+        <!--For the patients name-->
+        <label for="name">Patient Name:</label>
+        <input type="text" id="name" required><br>
+
+        <!--For the patients ID number-->
+        <label for="number">ID Number:</label>
+        <input type="text" id="number" placeholder="NA for regular" required><br><br>
+
+        <!--A dropdown with 3 service options-->
+        <label for="service">Service Options:</label>
+        <select id="service">
+            <option value="Dental Check-up (PHP 850)">Dental Check-up (PHP 850)</option>
+            <option value="Eye Check-up (PHP900)">Eye Check-up (PHP900)</option>
+            <option value="Physical Exam (PHP 800)">Physical Exam (PHP 800)</option>
+        </select><br>
+
+        <!--Number of sessions needed-->
+        <label for="sessions">Sessions (max of 3):</label>
+        <input type="number" id="sessions" min="1" max="3"><br><br>
+
+        <!--A dropdown menu for customer type-->
+        <label for="custType">Costumer Type:</label>
+        <select id="custType">
+            <option value="Regular">Regular</option>
+            <option value="PWD/Senior">PWD/Senior</option>
+        </select><br><br>
+
+        <!--Submission button-->
+        <input type="submit" value="Submit">
+
+    </form>
+
+    <h1>APPOINTMENT SUMMARY</h1>
+    <p id="summary"></p>
+
+    <script>
+
+        // using a function calculateSubtotal to return the price of the selected service with a switch statement.
+        function calculateSubtotal(service, sessions) {
+            let price = 0;
+
+            switch(service) {
+                case "Dental Check-up (PHP 850)":
+                    price = 850;
+                    break;
+                case "Eye Check-up (PHP900)":
+                    price = 900;
+                    break;
+                case "Physical Exam (PHP 800)":
+                    price = 800;
+                    break;
+                default:
+                    return "Service not found.";
+            }
+            return price * sessions;
+        }
+
+        // using a function calculateDiscount(total, custType) to return the discount for the appointment
+
+        function calculateDiscount(total, custType) {
+            if (custType == "PWD/Senior" ) {
+                return total * 0.15;
+            } else {
+                return 0;
+            }
+        }
+
+        // When the form is submitted, a function called printSummary() is executed.
+
+        function printSummary() {
+
+            // for user inputs
+
+            let name = document.getElementById("name").value;
+            let id = document.getElementById("number").value;
+            let service = document.getElementById("service").value;
+            let sessions = document.getElementById("sessions").value;
+            let custType = document.getElementById("custType").value;
+
+            // for computing
+
+            let subtotal = calculateSubtotal(service, sessions);
+            let discount = calculateDiscount(subtotal, custType);
+            let total = subtotal - discount;
+
+            // Final
+
+            summary.innerHTML = "Name: " + name + "<br>" + "ID: " + id + "<br>" + "Order: " + service + "<br>" + "Quantity: " + sessions + "<br>" + "Subtotal: Php" + subtotal + "<br>" + "Discount: Php" + discount + "<br>" + "Total: Php" + total + "<br><br>" + "THANK YOU FOR BOOKING WITH US!!";
+
+            return false;
+
+        }
+
+    </script>
+
+</body>
+</html>
